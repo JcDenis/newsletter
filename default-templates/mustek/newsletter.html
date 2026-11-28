@@ -1,0 +1,24 @@
+{{tpl:extends parent="__layout.html"}}
+
+<tpl:Block name="head-title">
+  <title>{{tpl:lang Newsletter}} - {{tpl:BlogName encode_html="1"}}</title>
+</tpl:Block>
+
+<tpl:Block name="meta-robots">
+  <meta name="ROBOTS" content="{{tpl:BlogMetaRobots robots="NOINDEX,NOARCHIVE"}}">
+</tpl:Block>
+
+<tpl:Block name="body-tag">
+  <body class="dc-newsletter">
+</tpl:Block>
+
+<tpl:Block name="main-content">
+  <div id="content-info" class="content-info">
+    <h2>{{tpl:lang Newsletter}}</h2>
+  </div>
+  <div class="content-inner">
+    {{tpl:NewsletterMessage}}
+    {{tpl:NewsletterForm}}
+    <p class="newsletter-archive"><a href="{{tpl:NewslettersURL}}">{{tpl:lang Read the previous letters}}</a></p>
+  </div>
+</tpl:Block>

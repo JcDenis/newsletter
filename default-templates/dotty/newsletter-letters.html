@@ -1,0 +1,38 @@
+{{tpl:extends parent="__layout.html"}}
+
+<tpl:Block name="head-title">
+  <title>{{tpl:lang Letters of the newsletter}} - {{tpl:BlogName encode_html="1"}}<tpl:PaginationIf start="0"> - {{tpl:lang page}} {{tpl:PaginationCurrent}}</tpl:PaginationIf></title>
+</tpl:Block>
+
+<tpl:Block name="meta-robots">
+  <meta name="ROBOTS" content="{{tpl:BlogMetaRobots robots="NOINDEX"}}">
+</tpl:Block>
+
+<tpl:Block name="body-tag">
+  <body class="dc-newsletter-letters">
+</tpl:Block>
+
+<tpl:Block name="main-content">
+  <div id="content-info" class="content-info">
+    <h2>{{tpl:lang Letters of the newsletter}}</h2>
+    <p><a href="{{tpl:NewsletterURL}}">{{tpl:lang Subscribe to the newsletter}}</a></p>
+  </div>
+  <div class="content-inner">
+    <tpl:Entries type="newsletter" no_content="1">
+      <tpl:EntriesHeader>
+        <ul class="newsletter-letters">
+      </tpl:EntriesHeader>
+      <li><a href="{{tpl:EntryURL}}">{{tpl:EntryTitle encode_html="1"}}</a> <span class="post-info">{{tpl:EntryDate}}</span></li>
+      <tpl:EntriesFooter>
+        </ul>
+        <tpl:Pagination>
+          <p class="pagination">
+            <tpl:PaginationIf end="0"><a href="{{tpl:PaginationURL offset="+1"}}" class="prev">&#171; {{tpl:lang previous letters}}</a> - </tpl:PaginationIf>
+            {{tpl:lang page}} {{tpl:PaginationCurrent}} {{tpl:lang of}} {{tpl:PaginationCounter}}
+            <tpl:PaginationIf start="0"> - <a href="{{tpl:PaginationURL offset="-1"}}" class="next">{{tpl:lang next letters}} &#187;</a></tpl:PaginationIf>
+          </p>
+        </tpl:Pagination>
+      </tpl:EntriesFooter>
+    </tpl:Entries>
+  </div>
+</tpl:Block>

@@ -1,0 +1,10 @@
+/* newsletter: admin pages */
+#newsletter-progress {
+  font-weight: bold;
+}
+#newsletter-progress.error {
+  color: var(--error-color, #c00);
+}
+#letter-posts select[multiple] {
+  min-height: 10em;
+}

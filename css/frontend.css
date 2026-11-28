@@ -1,0 +1,14 @@
+/* newsletter: public forms */
+.newsletter-form .newsletter-website {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.newsletter-form input[type="email"] {
+  max-width: 100%;
+}
+.newsletter-message.error {
+  font-weight: bold;
+}

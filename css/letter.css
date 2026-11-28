@@ -1,0 +1,42 @@
+body.dc-letter {
+  margin: 0;
+  padding: 1em;
+  background: #ffffff;
+  color: #222222;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+body.dc-letter a {
+  color: #1a5a96;
+}
+.letter-visu,
+.letter-unsubscribe {
+  font-size: 0.85em;
+  color: #666666;
+  text-align: center;
+}
+.letter-post {
+  margin: 1.5em 0;
+  padding-bottom: 1em;
+  border-bottom: 1px solid #dddddd;
+}
+.letter-post h2.post-title {
+  margin: 0 0 0.25em;
+  font-size: 1.25em;
+}
+.letter-post h2.post-title a {
+  text-decoration: none;
+}
+.letter-post p.post-info {
+  margin: 0 0 0.75em;
+  font-size: 0.85em;
+  color: #666666;
+}
+.letter-post img {
+  max-width: 100%;
+  height: auto;
+}
+.letter-post p.read-it a {
+  font-weight: bold;
+}
