@@ -47,15 +47,6 @@ class My extends MyPlugin
     public const META_POST = 'newsletter_post';
 
     /**
-     * Meta type of the links between entries and letters of version 3.
-     *
-     * post_id is the entry, meta_id is the letter id.
-     *
-     * @var     string  META_POST_OLD
-     */
-    public const META_POST_OLD = 'letter_post';
-
-    /**
      * Meta type of the start date (UTC) of the current sending of a letter.
      *
      * @var     string  META_SENDING
@@ -113,6 +104,11 @@ class My extends MyPlugin
 
     public static function checkCustomContext(int $context): ?bool
     {
+        // Nothing runs on the data of version 3, except its uninstallation
+        if (!in_array($context, [self::MODULE, self::INSTALL, self::UNINSTALL], true) && self::isOldVersion()) {
+            return false;
+        }
+
         return match ($context) {
             // Allow users with newsletter permission
             self::MANAGE, self::MENU => App::task()->checkContext('BACKEND')
@@ -121,6 +117,26 @@ class My extends MyPlugin
 
             default => null,
         };
+    }
+
+    /**
+     * Check if version 3 (or older) of the plugin is installed.
+     *
+     * Version 4 is a rewrite with another data model and no migration.
+     */
+    public static function isOldVersion(): bool
+    {
+        $version = App::version()->getVersion(self::id());
+
+        return $version !== '' && version_compare($version, '4', '<');
+    }
+
+    /**
+     * Get the message to uninstall version 3.
+     */
+    public static function oldVersionMessage(): string
+    {
+        return __('Version 3 of the plugin Newsletter is installed. Uninstall it with its data (plugin Uninstaller: table, settings and version of newsletter) before installing this version.');
     }
 
     /**

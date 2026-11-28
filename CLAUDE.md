@@ -31,10 +31,12 @@ Required Dotclear and PHP versions: see `_define.php`.
 * `src/FrontendUrl.php`: URL handlers `newsletter`, `newsletter_letter`, `newsletter_preview`, `newsletters`.
 * `src/FrontendTemplate.php`, `src/Widgets.php`, `default-templates/{mustek,dotty,glaz}/`.
 * `src/BackendBehaviors.php`: favorite, lists columns and sort, import/export of subscribers.
-* `src/Install.php`: table, settings, migration from version 3 (serialized settings, metas, tokens).
+* `src/Install.php`: table and settings. No migration: install is refused while version 3 is installed (`My::isOldVersion()`), it must be uninstalled first.
 
 ## Pitfalls
 
+* Made for small newsletters (warning in README): keep sending simple, no queue or external service.
+* While version 3 is installed, every context but `MODULE`, `INSTALL` and `UNINSTALL` is refused (`My::checkCustomContext()`), and `Install` throws outside its `try` so the core keeps the old version.
 * Public messages never tell if an address is subscribed. Mails from public forms are limited to one per address every 10 minutes (`requestdt`).
 * Unsubscription links: GET asks to confirm (mail scanners follow links), POST unsubscribes (form or RFC 8058 one click).
 * Do not lock the table to compute ids: `LOCK TABLES` breaks imports and foreign keys checks with MySQL.

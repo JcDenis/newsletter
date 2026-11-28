@@ -135,7 +135,7 @@ class Render
         while ($rs->fetch()) {
             $url  = Post::getURL($rs);
             $item = '<div class="letter-post">' .
-                '<h2 class="post-title"><a href="' . Html::escapeHTML($url) . '">' . Html::escapeHTML($rs->strField('post_title')) . '</a></h2>' .
+                '<h3 class="post-title"><a href="' . Html::escapeHTML($url) . '">' . Html::escapeHTML($rs->strField('post_title')) . '</a></h3>' .
                 '<p class="post-info">' . sprintf(
                     __('Published on %s by %s'),
                     Html::escapeHTML(Post::getDate($rs, App::blog()->settings()->get('system')->getStr('date_format'))),

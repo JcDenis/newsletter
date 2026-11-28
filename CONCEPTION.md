@@ -41,9 +41,14 @@ l'auteur rédige une lettre avec les billets à annoncer, l'envoie, et la lettre
   éditeur, formats, statuts, URL, aperçu et recherche du cœur. Une lettre est publiée quand elle est envoyée.
 * **Billets d'une lettre = métadonnées de la lettre** (`newsletter_post`, valeur = id du billet),
   et non plus des billets : les droits sur les métadonnées portent sur la lettre, pas sur les billets des autres auteurs.
-  Migration de l'ancienne métadonnée `letter_post`.
+* **Pas de migration depuis la version 3** (choix de l'auteur) : si la version 3 est installée, l'installation
+  de la version 4 est refusée avec un message qui demande de la désinstaller avec ses données (plugin Uninstaller :
+  table, réglages, version), et rien d'autre ne tourne sur les anciennes données (`My::isOldVersion()`).
+  Après la désinstallation, la version 4 s'installe d'elle-même. Les anciennes lettres restent des billets de type `newsletter`.
+* **Petites listes seulement** : envoi par la fonction mail du serveur, par petits groupes, depuis une page d'admin ouverte.
+  Pour une grosse liste, un service ou un logiciel dédié (avertissement dans le README).
 * **Jeton aléatoire par abonné** (champ `regcode`, 40 caractères hexadécimaux) dans tous les liens (confirmation,
-  désabonnement). Les liens envoyés par la version 3 ne sont plus valides (choix assumé : ils ne protégeaient rien).
+  désabonnement).
 * **Désabonnement** : un lien GET demande confirmation (les antivirus de messagerie suivent les liens),
   un POST désabonne (formulaire de la page, ou désabonnement en un clic des clients de messagerie, RFC 8058,
   avec les en-têtes `List-Unsubscribe` et `List-Unsubscribe-Post`). L'abonné désabonné est supprimé de la table.
@@ -73,13 +78,15 @@ l'auteur rédige une lettre avec les billets à annoncer, l'envoie, et la lettre
   de zoneclearFeedServer), à discuter.
 * Captcha : peu accessible, fichiers temporaires publics ; remplacé par le champ piège et la limite par adresse.
 * Suspension par l'abonné : peu utile, se désabonner puis se réabonner suffit. L'état « suspendu » reste pour l'admin.
+* Migration des données de la version 3 : modèle trop différent pour peu d'installations, l'auteur préfère
+  une désinstallation propre.
 * Verrou de table pour calculer les ids : `LOCK TABLES` casse l'import et les contrôles de clés étrangères avec MySQL.
 
 ## Modèle de données
 
 * Table `newsletter` : `subscriber_id` (unique pour tous les blogs), `blog_id`, `email` (en minuscules), `regcode` (jeton),
   `state` (`pending`, `enabled`, `suspended`, `disabled` pour les anciens désabonnements), `subscribed`, `lastsent`,
-  `requestdt` (dates UTC). La colonne `modesend` de la version 3 reste dans les anciennes installations, inutilisée.
+  `requestdt` (dates UTC).
 * Billets de type `newsletter` ; métadonnées `newsletter_post`, `newsletter_sending`, `newsletter_sent`.
 * Réglages du blog dans l'espace `newsletter`.
 

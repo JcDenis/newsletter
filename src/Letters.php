@@ -7,6 +7,7 @@ namespace Dotclear\Plugin\newsletter;
 use Dotclear\App;
 use Dotclear\Database\MetaRecord;
 use Dotclear\Database\Statement\SelectStatement;
+use Dotclear\Helper\Date;
 
 /**
  * @brief       newsletter letters.
@@ -150,7 +151,8 @@ class Letters
         $params = [
             'post_type'   => 'post',
             'post_status' => App::status()->post()::PUBLISHED,
-            'sql'         => 'AND post_password IS NULL AND post_dt > ' . $sql->quote(date('Y-m-d H:i:s', $time)) . ' ',
+            // Dates of entries are in the time zone of the blog
+            'sql'         => 'AND post_password IS NULL AND post_dt > ' . $sql->quote(Date::str('%Y-%m-%d %H:%M:%S', $time, App::blog()->settings()->get('system')->getStr('blog_timezone'))) . ' ',
             'order'       => 'post_dt DESC',
             'limit'       => self::RECENT_LIMIT,
             'no_content'  => true,

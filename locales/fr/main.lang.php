@@ -194,3 +194,4 @@ L10n::$locales['One address was already subscribed.'] = [
 	'Une adresse était déjà abonnée.',
 	'%d adresses étaient déjà abonnées.',
 ];
+L10n::$locales['Version 3 of the plugin Newsletter is installed. Uninstall it with its data (plugin Uninstaller: table, settings and version of newsletter) before installing this version.'] = 'La version 3 du plugin Newsletter est installée. Désinstallez-la avec ses données (plugin Uninstaller : table, réglages et version de newsletter) avant d\'installer cette version.';

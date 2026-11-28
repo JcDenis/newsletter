@@ -5,9 +5,6 @@ declare(strict_types=1);
 namespace Dotclear\Plugin\newsletter;
 
 use Dotclear\App;
-use Dotclear\Database\MetaRecord;
-use Dotclear\Database\Statement\DeleteStatement;
-use Dotclear\Database\Statement\SelectStatement;
 use Dotclear\Helper\Process\TraitProcess;
 use Dotclear\Interface\Core\BlogWorkspaceInterface;
 use Exception;
@@ -32,6 +29,12 @@ class Install
     {
         if (!self::status()) {
             return false;
+        }
+
+        // Version 3 has another data model: it must be uninstalled first.
+        // The exception goes to the core, which shows it and keeps the old version.
+        if (My::isOldVersion()) {
+            throw new Exception(My::oldVersionMessage());
         }
 
         try {
@@ -66,9 +69,6 @@ class Install
                 }
             }
 
-            // Upgrade from version 3.x
-            self::growUp();
-
             // Default settings
             $s = My::settings();
             $s->put('active', false, BlogWorkspaceInterface::NS_BOOL, 'Enable newsletters', false, true);
@@ -88,110 +88,5 @@ class Install
         }
 
         return true;
-    }
-
-    /**
-     * Upgrade settings and subscribers from version 3.x.
-     */
-    private static function growUp(): void
-    {
-        $old = App::version()->getVersion(My::id());
-        if ($old === '' || version_compare($old, '4', '>=')) {
-            return;
-        }
-
-        // Settings were serialized in a single setting
-        $rs = App::blogs()->getBlogs();
-        while ($rs->fetch()) {
-            $settings = App::blogSettings()->createFromBlog($rs->strField('blog_id'))->get(My::id());
-
-            if ($settings->settingExists('newsletter_flag')) {
-                $settings->put('active', (bool) $settings->get('newsletter_flag'), BlogWorkspaceInterface::NS_BOOL);
-            }
-
-            $params = $settings->get('newsletter_parameters');
-            $params = is_string($params) && $params !== '' ? @unserialize($params, ['allowed_classes' => false]) : [];
-            if (is_array($params)) {
-                $str = fn (string $key): string => isset($params[$key]) && is_string($params[$key]) ? trim($params[$key]) : '';
-                $int = fn (string $key): int => isset($params[$key]) && is_numeric($params[$key]) ? (int) $params[$key] : 0;
-
-                if ($str('editorName') !== '') {
-                    $settings->put('sender_name', $str('editorName'), BlogWorkspaceInterface::NS_STRING);
-                }
-                if (filter_var($str('editorEmail'), FILTER_VALIDATE_EMAIL) !== false) {
-                    $settings->put('sender_email', $str('editorEmail'), BlogWorkspaceInterface::NS_STRING);
-                }
-                if (!empty($params['autoConfirmSubscription'])) {
-                    $settings->put('auto_confirm', true, BlogWorkspaceInterface::NS_BOOL);
-                }
-                if ($int('category') > 0) {
-                    $settings->put('posts_category', $int('category'), BlogWorkspaceInterface::NS_INT);
-                }
-                if ($int('sizeContentPost') > 0) {
-                    $settings->put('posts_length', $int('sizeContentPost'), BlogWorkspaceInterface::NS_INT);
-                }
-                if ($int('nbNewslettersPerPublicPage') > 0) {
-                    $settings->put('public_limit', $int('nbNewslettersPerPublicPage'), BlogWorkspaceInterface::NS_INT);
-                }
-                if ($str('msgPresentationForm') !== '') {
-                    $settings->put('form_text', strip_tags($str('msgPresentationForm')), BlogWorkspaceInterface::NS_STRING);
-                }
-                if (!empty($params['excerptRestriction'])) {
-                    $settings->put('posts_content', 'excerpt', BlogWorkspaceInterface::NS_STRING);
-                } elseif (array_key_exists('viewContentPost', $params)) {
-                    $settings->put('posts_content', empty($params['viewContentPost']) ? 'title' : 'content', BlogWorkspaceInterface::NS_STRING);
-                }
-            }
-
-            foreach (['newsletter_flag', 'newsletter_parameters', 'newsletter_errors', 'newsletter_messages'] as $id) {
-                $settings->drop($id);
-            }
-        }
-
-        // Links between entries and letters are now metadata of letters
-        $table = App::db()->con()->prefix() . App::meta()::META_TABLE_NAME;
-        $sql   = new SelectStatement();
-        $rs    = $sql
-            ->columns(['post_id', 'meta_id'])
-            ->from($table)
-            ->where('meta_type = ' . $sql->quote(My::META_POST_OLD))
-            ->select();
-
-        $links = [];
-        while ($rs instanceof MetaRecord && $rs->fetch()) {
-            if (is_numeric($rs->strField('meta_id'))) {
-                $links[(int) $rs->strField('meta_id') . '-' . $rs->intField('post_id')] = [(int) $rs->strField('meta_id'), $rs->intField('post_id')];
-            }
-        }
-        foreach ($links as [$letter_id, $post_id]) {
-            $cur = App::db()->con()->openCursor($table);
-            $cur->setIntField('post_id', $letter_id);
-            $cur->setStrField('meta_type', My::META_POST);
-            $cur->setStrField('meta_id', (string) $post_id);
-            try {
-                $cur->insert();
-            } catch (Exception) {
-                // letter deleted
-            }
-        }
-        $del = new DeleteStatement();
-        $del
-            ->from($table)
-            ->where('meta_type = ' . $del->quote(My::META_POST_OLD))
-            ->delete();
-
-        // Emails in lower case and new random tokens (old links used the address in clear)
-        $sql = new SelectStatement();
-        $rs  = $sql
-            ->columns(['subscriber_id', 'email'])
-            ->from(App::db()->con()->prefix() . My::TABLE_NAME)
-            ->select();
-
-        while ($rs instanceof MetaRecord && $rs->fetch()) {
-            $cur = App::db()->con()->openCursor(App::db()->con()->prefix() . My::TABLE_NAME);
-            $cur->setStrField('email', mb_strtolower(trim($rs->strField('email'))));
-            $cur->setStrField('regcode', Subscribers::newToken());
-            $cur->update('WHERE subscriber_id = ' . $rs->intField('subscriber_id'));
-        }
     }
 }

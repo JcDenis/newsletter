@@ -522,3 +522,6 @@ msgid "One address was already subscribed."
 msgid_plural "%d addresses were already subscribed."
 msgstr[0] "Une adresse était déjà abonnée."
 msgstr[1] "%d adresses étaient déjà abonnées."
+
+msgid "Version 3 of the plugin Newsletter is installed. Uninstall it with its data (plugin Uninstaller: table, settings and version of newsletter) before installing this version."
+msgstr "La version 3 du plugin Newsletter est installée. Désinstallez-la avec ses données (plugin Uninstaller : table, réglages et version de newsletter) avant d'installer cette version."

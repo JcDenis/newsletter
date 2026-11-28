@@ -9,6 +9,7 @@
  * Send newsletters to the subscribers of a blog.
  *
  * @author      Benoit de Marne (author)
+ * @author      Pierre Van Glabeke
  * @author      Jean-Christian Denis (latest)
  * @copyright   GPL-2.0 https://www.gnu.org/licenses/gpl-2.0.html
  */
@@ -21,7 +22,7 @@ if (!isset($this) || !is_object($this) || !method_exists($this, 'registerModule'
 $this->registerModule(
     'Newsletter',
     'Send newsletters to the subscribers of a blog',
-    'Benoit de Marne, Jean-Christian Denis',
+    'Benoit de Marne, Pierre Van Glabeke and Contributors',
     '4.0',
     [
         'requires'    => [['core', '2.40']],

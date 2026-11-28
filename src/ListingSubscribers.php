@@ -118,7 +118,7 @@ class ListingSubscribers extends Listing
         $id      = $this->rs->intField('subscriber_id');
         $state   = $this->rs->strField('state');
         $user_tz = is_string($user_tz = App::auth()->getInfo('user_tz')) ? $user_tz : 'UTC';
-        $date    = fn (string $dt): string => $dt === '' ? '-' : Html::escapeHTML(Date::dt2str(__('%Y-%m-%d %H:%M'), $dt, $user_tz));
+        $date    = fn (string $dt): string => $dt === '' ? '-' : Html::escapeHTML(Date::dt2str(__('%Y-%m-%d %H:%M'), $dt . ' UTC', $user_tz));
 
         /**
          * @var ArrayObject<string, Component>

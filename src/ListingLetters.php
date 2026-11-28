@@ -150,7 +150,7 @@ class ListingLetters extends Listing
         if ($sending !== '') {
             $sent_text = __('Sending in progress');
         } elseif ($sent !== '') {
-            $sent_text = Date::dt2str(__('%Y-%m-%d %H:%M'), $sent, $user_tz);
+            $sent_text = Date::dt2str(__('%Y-%m-%d %H:%M'), $sent . ' UTC', $user_tz);
         } else {
             $sent_text = __('Never');
         }

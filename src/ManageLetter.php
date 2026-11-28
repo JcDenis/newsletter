@@ -590,7 +590,7 @@ class ManageLetter
         if ($sent !== '') {
             $items[] = (new Note())
                 ->class('info')
-                ->text(sprintf(__('This letter has been sent on %s.'), Html::escapeHTML(Date::dt2str(__('%Y-%m-%d %H:%M'), $sent, $user_tz))));
+                ->text(sprintf(__('This letter has been sent on %s.'), Html::escapeHTML(Date::dt2str(__('%Y-%m-%d %H:%M'), $sent . ' UTC', $user_tz))));
         }
 
         if (!My::canSend()) {
@@ -634,7 +634,7 @@ class ManageLetter
                         ->class('warning')
                         ->text(sprintf(
                             __('Sending started on %s, %d subscribers are waiting.'),
-                            Html::escapeHTML(Date::dt2str(__('%Y-%m-%d %H:%M'), $sending, $user_tz)),
+                            Html::escapeHTML(Date::dt2str(__('%Y-%m-%d %H:%M'), $sending . ' UTC', $user_tz)),
                             Letters::countWaiting(self::$post_id)
                         ));
                     $buttons[] = (new Btn('newsletter-resume'))
