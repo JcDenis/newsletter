@@ -23,7 +23,7 @@ $this->registerModule(
     'Newsletter',
     'Send newsletters to the subscribers of a blog',
     'Benoit de Marne, Pierre Van Glabeke and Contributors',
-    '4.0',
+    '4.0.0',
     [
         'requires'    => [['core', '2.40']],
         'permissions' => 'My',
