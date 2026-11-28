@@ -1,0 +1,6 @@
+admin:index.php?process=Plugin&p=newsletter&part=letter
+admin:index.php?process=Plugin&p=newsletter&part=subscribers
+admin:index.php?process=Plugin&p=newsletter&part=subscriber
+admin:index.php?process=Plugin&p=newsletter&part=settings
+public:newsletter
+public:newsletters
