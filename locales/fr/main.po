@@ -1,0 +1,524 @@
+# Language: Français
+# Module: newsletter - 4.0
+# Author: Jean-Christian Denis, contact@jcdenis.fr
+
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Project-Id-Version: newsletter 4.0\n"
+"Last-Translator: Jean-Christian Denis\n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "Newsletter"
+msgstr "Lettre d'information"
+
+msgid "Send newsletters to the subscribers of a blog"
+msgstr "Envoyer des lettres d'information aux abonnés d'un blog"
+
+msgid "Letters"
+msgstr "Lettres"
+
+msgid "Back to letters list"
+msgstr "Retour à la liste des lettres"
+
+msgid "Letters actions"
+msgstr "Actions sur les lettres"
+
+msgid "Subscribers"
+msgstr "Abonnés"
+
+msgid "State"
+msgstr "État"
+
+msgid "Enable"
+msgstr "Activer"
+
+msgid "Suspend"
+msgstr "Suspendre"
+
+msgid "Set as pending"
+msgstr "Mettre en attente"
+
+msgid "Disable"
+msgstr "Désactiver"
+
+msgid "Mail"
+msgstr "Courriel"
+
+msgid "Send a confirmation request"
+msgstr "Envoyer une demande de confirmation"
+
+msgid "Back to subscribers list"
+msgstr "Retour à la liste des abonnés"
+
+msgid "Subscribers actions"
+msgstr "Actions sur les abonnés"
+
+msgid "No subscriber selected"
+msgstr "Aucun abonné sélectionné"
+
+msgid "Selected subscribers are now: %s."
+msgstr "Les abonnés sélectionnés sont maintenant : %s."
+
+msgid "You are not allowed to send letters."
+msgstr "Vous n'êtes pas autorisé à envoyer des lettres."
+
+msgid "Selected subscribers have been deleted."
+msgstr "Les abonnés sélectionnés ont été supprimés."
+
+msgid "manage newsletters"
+msgstr "gérer les lettres d'information"
+
+msgid "Sent"
+msgstr "Envoi"
+
+msgid "Subscription"
+msgstr "Abonnement"
+
+msgid "Last letter"
+msgstr "Dernière lettre"
+
+msgid "letters per page"
+msgstr "lettres par page"
+
+msgid "subscribers per page"
+msgstr "abonnés par page"
+
+msgid "Newsletters are disabled on this blog."
+msgstr "Les lettres d'information sont désactivées sur ce blog."
+
+msgid "This letter does not exist."
+msgstr "Cette lettre n'existe pas."
+
+msgid "This letter is not being sent."
+msgstr "Cette lettre n'est pas en cours d'envoi."
+
+msgid "State:"
+msgstr "État :"
+
+msgid "Unsubscribe"
+msgstr "Se désabonner"
+
+msgid "Email address:"
+msgstr "Adresse email :"
+
+msgid "Leave this field empty:"
+msgstr "Laissez ce champ vide :"
+
+msgid "This link is not valid, or it has already been used."
+msgstr "Ce lien n'est pas valide, ou il a déjà été utilisé."
+
+msgid "Thank you, your request has been recorded."
+msgstr "Merci, votre demande a été enregistrée."
+
+msgid "Please enter a valid email address."
+msgstr "Veuillez saisir une adresse email valide."
+
+msgid "If this address is subscribed, you will receive an email with a link to unsubscribe."
+msgstr "Si cette adresse est abonnée, vous allez recevoir un email avec un lien pour vous désabonner."
+
+msgid "Sorry, an error occurred. Please try again later."
+msgstr "Désolé, une erreur est survenue. Veuillez réessayer plus tard."
+
+msgid "Thank you, your subscription has been recorded."
+msgstr "Merci, votre abonnement a été enregistré."
+
+msgid "Thank you. If this address is not already subscribed, you will receive an email to confirm your subscription."
+msgstr "Merci. Si cette adresse n'est pas déjà abonnée, vous allez recevoir un email pour confirmer votre abonnement."
+
+msgid "Your subscription is already confirmed."
+msgstr "Votre abonnement est déjà confirmé."
+
+msgid "Thank you, your subscription is confirmed."
+msgstr "Merci, votre abonnement est confirmé."
+
+msgid "Do you want to unsubscribe the address %s from this newsletter?"
+msgstr "Voulez-vous désabonner l'adresse %s de cette lettre d'information ?"
+
+msgid "You have been unsubscribed. You will not receive this newsletter anymore."
+msgstr "Vous avez été désabonné. Vous ne recevrez plus cette lettre d'information."
+
+msgid "No letter matches the filter"
+msgstr "Aucune lettre ne correspond au filtre"
+
+msgid "No letter"
+msgstr "Aucune lettre"
+
+msgid "List of %s letters matching the filter."
+msgstr "Liste des %s lettres correspondant au filtre."
+
+msgid "List of letters (%s)"
+msgstr "Liste des lettres (%s)"
+
+msgid "Sending in progress"
+msgstr "Envoi en cours"
+
+msgid "Select this letter"
+msgstr "Sélectionner cette lettre"
+
+msgid "No subscriber matches the filter"
+msgstr "Aucun abonné ne correspond au filtre"
+
+msgid "No subscriber"
+msgstr "Aucun abonné"
+
+msgid "List of %s subscribers matching the filter."
+msgstr "Liste des %s abonnés correspondant au filtre."
+
+msgid "List of subscribers (%s)"
+msgstr "Liste des abonnés (%s)"
+
+msgid "Select this subscriber"
+msgstr "Sélectionner cet abonné"
+
+msgid "Test"
+msgstr "Test"
+
+msgid "Confirm your subscription to the newsletter of %s"
+msgstr "Confirmez votre abonnement à la lettre d'information de %s"
+
+msgid "Someone, probably you, asked to subscribe this address to the newsletter of the blog %s."
+msgstr "Quelqu'un, probablement vous, a demandé l'abonnement de cette adresse à la lettre d'information du blog %s."
+
+msgid "To confirm your subscription, please follow this link:"
+msgstr "Pour confirmer votre abonnement, veuillez suivre ce lien :"
+
+msgid "If you did not ask for it, just ignore this message: you will not receive anything else."
+msgstr "Si vous n'avez rien demandé, ignorez simplement ce message : vous ne recevrez rien d'autre."
+
+msgid "Your subscription to the newsletter of %s"
+msgstr "Votre abonnement à la lettre d'information de %s"
+
+msgid "Your subscription to the newsletter of the blog %s is confirmed."
+msgstr "Votre abonnement à la lettre d'information du blog %s est confirmé."
+
+msgid "You can unsubscribe at any time with the link at the bottom of each letter, or with this link:"
+msgstr "Vous pouvez vous désabonner à tout moment avec le lien en bas de chaque lettre, ou avec ce lien :"
+
+msgid "Unsubscribe from the newsletter of %s"
+msgstr "Désabonnement de la lettre d'information de %s"
+
+msgid "Someone, probably you, asked to unsubscribe this address from the newsletter of the blog %s."
+msgstr "Quelqu'un, probablement vous, a demandé le désabonnement de cette adresse de la lettre d'information du blog %s."
+
+msgid "To unsubscribe, please follow this link:"
+msgstr "Pour vous désabonner, veuillez suivre ce lien :"
+
+msgid "If you did not ask for it, just ignore this message: you will keep receiving the newsletter."
+msgstr "Si vous n'avez rien demandé, ignorez simplement ce message : vous continuerez à recevoir la lettre d'information."
+
+msgid "New letter"
+msgstr "Nouvelle lettre"
+
+msgid "Selected letters action:"
+msgstr "Action sur les lettres sélectionnées :"
+
+msgid "Newsletters are disabled on this blog. Enable them in the settings."
+msgstr "Les lettres d'information sont désactivées sur ce blog. Activez-les dans les réglages."
+
+msgid "Letter has been deleted."
+msgstr "La lettre a été supprimée."
+
+msgid "No letter title"
+msgstr "Pas de sujet pour la lettre"
+
+msgid "Letter has been updated."
+msgstr "La lettre a été mise à jour."
+
+msgid "Letter has been created."
+msgstr "La lettre a été créée."
+
+msgid "A test has been sent to %s."
+msgstr "Un test a été envoyé à %s."
+
+msgid "Edit letter"
+msgstr "Modifier la lettre"
+
+msgid "Send this letter to all the enabled subscribers?"
+msgstr "Envoyer cette lettre à tous les abonnés actifs ?"
+
+msgid "%1$d sent, %2$d remaining…"
+msgstr "%1$d envoyées, %2$d restantes…"
+
+msgid "The letter has been sent."
+msgstr "La lettre a été envoyée."
+
+msgid "Sending stopped. You can resume it later."
+msgstr "Envoi arrêté. Vous pourrez le reprendre plus tard."
+
+msgid "Sending interrupted. You can resume it later."
+msgstr "Envoi interrompu. Vous pourrez le reprendre plus tard."
+
+msgid "Go to this letter on the site"
+msgstr "Voir cette lettre sur le site"
+
+msgid "You are not allowed to edit this letter."
+msgstr "Vous n'êtes pas autorisé à modifier cette lettre."
+
+msgid "Letter status"
+msgstr "État de la lettre"
+
+msgid "A letter is published on the blog when it is sent."
+msgstr "Une lettre est publiée sur le blog quand elle est envoyée."
+
+msgid "Letter language"
+msgstr "Langue de la lettre"
+
+msgid "Subject:"
+msgstr "Sujet :"
+
+msgid "Keywords replaced in the letter:"
+msgstr "Mots-clés remplacés dans la lettre :"
+
+msgid "entries of the letter"
+msgstr "billets de la lettre"
+
+msgid "link to read the letter on the blog"
+msgstr "lien pour lire la lettre sur le blog"
+
+msgid "link to unsubscribe (added at the end of the letter if missing)"
+msgstr "lien pour se désabonner (ajouté à la fin de la lettre s'il manque)"
+
+msgid "%Y-%m-%d"
+msgstr "%d/%m/%Y"
+
+msgid "not published"
+msgstr "non publié"
+
+msgid "Add entries:"
+msgstr "Ajouter des billets :"
+
+msgid "Entries of the letter:"
+msgstr "Billets de la lettre :"
+
+msgid "Use Ctrl or Shift keys to select several entries."
+msgstr "Utilisez les touches Ctrl ou Maj pour sélectionner plusieurs billets."
+
+msgid "Entries published since the last sent letter are selected. Use Ctrl or Shift keys to change the selection."
+msgstr "Les billets publiés depuis la dernière lettre envoyée sont sélectionnés. Utilisez les touches Ctrl ou Maj pour changer la sélection."
+
+msgid "No published entry."
+msgstr "Aucun billet publié."
+
+msgid "Entries of the letter"
+msgstr "Billets de la lettre"
+
+msgid "This letter has been sent on %s."
+msgstr "Cette lettre a été envoyée le %s."
+
+msgid "Send a test to:"
+msgstr "Envoyer un test à :"
+
+msgid "Send a test"
+msgstr "Envoyer un test"
+
+msgid "Save the letter before sending it. Links to unsubscribe do not work in tests."
+msgstr "Enregistrez la lettre avant de l'envoyer. Les liens de désabonnement ne fonctionnent pas dans les tests."
+
+msgid "There is no enabled subscriber."
+msgstr "Il n'y a aucun abonné actif."
+
+msgid "Sending started on %s, %d subscribers are waiting."
+msgstr "Envoi commencé le %s, %d abonnés sont en attente."
+
+msgid "Resume sending"
+msgstr "Reprendre l'envoi"
+
+msgid "Stop sending"
+msgstr "Arrêter l'envoi"
+
+msgid "Letters are sent by small groups: keep this page open until the end. An interrupted sending can be resumed."
+msgstr "Les lettres sont envoyées par petits groupes : gardez cette page ouverte jusqu'à la fin. Un envoi interrompu peut être repris."
+
+msgid "Send the letter"
+msgstr "Envoyer la lettre"
+
+msgid "Invalid sender email address."
+msgstr "Adresse email d'expéditeur invalide."
+
+msgid "Settings have been updated."
+msgstr "Les réglages ont été mis à jour."
+
+msgid "Enable newsletters on this blog"
+msgstr "Activer les lettres d'information sur ce blog"
+
+msgid "Subscription page: %s"
+msgstr "Page d'abonnement : %s"
+
+msgid "Mails"
+msgstr "Courriels"
+
+msgid "Sender name:"
+msgstr "Nom de l'expéditeur :"
+
+msgid "Sender email:"
+msgstr "Email de l'expéditeur :"
+
+msgid "Use an address of the domain of the blog, or mails may be considered as spam."
+msgstr "Utilisez une adresse du domaine du blog, sinon les courriels risquent d'être considérés comme indésirables."
+
+msgid "Subscriptions without confirmation by email"
+msgstr "Abonnements sans confirmation par email"
+
+msgid "Without confirmation, anybody can subscribe any address: this is not recommended."
+msgstr "Sans confirmation, n'importe qui peut abonner n'importe quelle adresse : ce n'est pas recommandé."
+
+msgid "Entries in letters"
+msgstr "Billets dans les lettres"
+
+msgid "Content of entries:"
+msgstr "Contenu des billets :"
+
+msgid "Maximum length of the content (0 for the whole content in HTML):"
+msgstr "Longueur maximale du contenu (0 pour le contenu complet en HTML) :"
+
+msgid "Category of entries proposed for a new letter:"
+msgstr "Catégorie des billets proposés pour une nouvelle lettre :"
+
+msgid "Style of letters (CSS):"
+msgstr "Style des lettres (CSS) :"
+
+msgid "Restore the default style"
+msgstr "Rétablir le style par défaut"
+
+msgid "Public pages"
+msgstr "Pages publiques"
+
+msgid "Text of the subscription form:"
+msgstr "Texte du formulaire d'abonnement :"
+
+msgid "Number of letters per page of the archive:"
+msgstr "Nombre de lettres par page des archives :"
+
+msgid "No valid email address."
+msgstr "Aucune adresse email valide."
+
+msgid "Add subscribers"
+msgstr "Ajouter des abonnés"
+
+msgid "Email addresses:"
+msgstr "Adresses email :"
+
+msgid "One address per line, or any text containing addresses (a CSV export for example). Invalid and already subscribed addresses are ignored."
+msgstr "Une adresse par ligne, ou n'importe quel texte contenant des adresses (un export CSV par exemple). Les adresses invalides ou déjà abonnées sont ignorées."
+
+msgid "Enabled"
+msgstr "Actif"
+
+msgid "State of new subscribers:"
+msgstr "État des nouveaux abonnés :"
+
+msgid "Send a confirmation request to pending subscribers"
+msgstr "Envoyer une demande de confirmation aux abonnés en attente"
+
+msgid "Only add enabled subscribers who agreed to receive this newsletter."
+msgstr "N'ajoutez comme actifs que des abonnés qui ont accepté de recevoir cette lettre d'information."
+
+msgid "Selected subscribers action:"
+msgstr "Action sur les abonnés sélectionnés :"
+
+msgid "Export these subscribers (CSV)"
+msgstr "Exporter ces abonnés (CSV)"
+
+msgid "Suspended"
+msgstr "Suspendu"
+
+msgid "Unknown"
+msgstr "Inconnu"
+
+msgid "Title only"
+msgstr "Titre seulement"
+
+msgid "Excerpt (or content)"
+msgstr "Chapô (ou contenu)"
+
+msgid "Excerpt and content"
+msgstr "Chapô et contenu"
+
+msgid "Read this letter on the blog"
+msgstr "Lire cette lettre sur le blog"
+
+msgid "Unsubscribe from this newsletter"
+msgstr "Se désabonner de cette lettre d'information"
+
+msgid "Published on %s by %s"
+msgstr "Publié le %s par %s"
+
+msgid "Read more"
+msgstr "Lire la suite"
+
+msgid "Address %s is already subscribed."
+msgstr "L'adresse %s est déjà abonnée."
+
+msgid "Unknown state"
+msgstr "État inconnu"
+
+msgid "Newsletter: subscription"
+msgstr "Lettre d'information : abonnement"
+
+msgid "Subscription form to the newsletter"
+msgstr "Formulaire d'abonnement à la lettre d'information"
+
+msgid "Show the form in the widget (or a link to the subscription page)"
+msgstr "Afficher le formulaire dans le widget (sinon un lien vers la page d'abonnement)"
+
+msgid "Newsletter: last letters"
+msgstr "Lettre d'information : dernières lettres"
+
+msgid "List of the last letters"
+msgstr "Liste des dernières lettres"
+
+msgid "Last letters"
+msgstr "Dernières lettres"
+
+msgid "Letters limit:"
+msgstr "Nombre de lettres :"
+
+msgid "Subscribe to the newsletter"
+msgstr "S'abonner à la lettre d'information"
+
+msgid "All letters"
+msgstr "Toutes les lettres"
+
+msgid "Newsletter of"
+msgstr "Lettre du"
+
+msgid "Letters of the newsletter"
+msgstr "Lettres d'information"
+
+msgid "previous letters"
+msgstr "lettres précédentes"
+
+msgid "next letters"
+msgstr "lettres suivantes"
+
+msgid "Read the previous letters"
+msgstr "Lire les lettres précédentes"
+
+msgid "One confirmation request has been sent."
+msgid_plural "%d confirmation requests have been sent."
+msgstr[0] "Une demande de confirmation a été envoyée."
+msgstr[1] "%d demandes de confirmation ont été envoyées."
+
+msgid "One subscriber"
+msgid_plural "%d subscribers"
+msgstr[0] "Un abonné"
+msgstr[1] "%d abonnés"
+
+msgid "Send to one subscriber"
+msgid_plural "Send to %d subscribers"
+msgstr[0] "Envoyer à un abonné"
+msgstr[1] "Envoyer à %d abonnés"
+
+msgid "One subscriber has been added."
+msgid_plural "%d subscribers have been added."
+msgstr[0] "Un abonné a été ajouté."
+msgstr[1] "%d abonnés ont été ajoutés."
+
+msgid "One address was already subscribed."
+msgid_plural "%d addresses were already subscribed."
+msgstr[0] "Une adresse était déjà abonnée."
+msgstr[1] "%d adresses étaient déjà abonnées."
